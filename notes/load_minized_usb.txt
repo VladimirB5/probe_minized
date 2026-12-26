@@ -1,0 +1,19 @@
+picocom -b 115200 /dev/ttyUSB1
+don't forget connet both cables!
+
+usb start
+usb storage
+part list usb 0
+fatls usb 0:1
+
+fatload usb 0:1 0x02000000 uImage
+fatload usb 0:1 0x04000000 zynq-minized.dtb
+fatload usb 0:1 0x08000000 rootfs.cpio.uboot
+
+setenv bootargs 'console=ttyPS0,115200 rdinit=/sbin/init maxcpus=1'
+setenv bootargs 'console=ttyPS0,115200 rdinit=/init maxcpus=1'
+bootm 0x02000000 0x08000000 0x04000000
+
+create file and mount emmc, then copy file into FAT
+mkdir /mnt/emmc
+mount -t vfat /dev/mmcblk0p1 /mnt/emmc

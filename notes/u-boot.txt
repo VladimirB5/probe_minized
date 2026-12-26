@@ -1,0 +1,13 @@
+## U-Boot 2024.01 – QSPI detection
+
+Problem:
+Invalid chip select 0:0 (err=-19)
+
+Solution:
+Add "jedec,spi-nor" to the flash compatible property.
+
+Result:
+Micron n25q128a13 successfully detected.
+
+creating boot script for u-boot:
+mkimage -A arm -O linux -T script -C none -n "MiniZed Linux Boot" -d boot.cmd boot.scr

@@ -1,0 +1,16 @@
+U-Boot fails to detect the QSPI flash with:
+
+    Invalid chip select 0:0 (err=-19)
+
+Add the generic jedec,spi-nor compatible string to enable
+SPI NOR flash detection.
+
+replace:
+flash@0 {
+    compatible = "micron,m25p128";
+
+by:
+flash@0 {
+    compatible = "micron,m25p128", "jedec,spi-nor";
+
+in output/build/uboot-custom/arch/arm/dts/zynq-minized.dts

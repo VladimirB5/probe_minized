@@ -1,0 +1,16 @@
+/dts-v1/;
+
+#include "zynq-7000.dtsi"
+#include "pcw.dtsi"
+
+/ {
+    model = "Avnet Zynq MiniZed Development Board";
+    compatible = "avnet,zynq-minized", "xlnx,zynq-7000";
+
+    memory@0 {
+        device_type = "memory";
+        reg = <0x00000000 0x20000000>;
+    };
+};
+
+#include "minized-board.dtsi"
