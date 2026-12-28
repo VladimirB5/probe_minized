@@ -1,0 +1,9 @@
+[submodule "src/axi_cam"]
+	path = src/axi_cam
+	url = https://github.com/VladimirB5/axi_cam.git
+[submodule "src/axi_mic"]
+	path = src/axi_mic
+	url = https://github.com/VladimirB5/axi_mic.git
+[submodule "src/motor_ctrl"]
+	path = src/motor_ctrl
+	url = https://github.com/VladimirB5/motor_ctrl.git
