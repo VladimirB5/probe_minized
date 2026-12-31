@@ -53,6 +53,26 @@
 `include "vivado_interfaces.svh"
 
 module block_design_sv (
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HP0" *)
+  (* X_INTERFACE_MODE = "slave S_AXI_HP0" *)
+  (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXI_HP0, DATA_WIDTH 64, PROTOCOL AXI3, FREQ_HZ 100000000, ID_WIDTH 6, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, NUM_READ_OUTSTANDING 8, NUM_WRITE_OUTSTANDING 8, MAX_BURST_LENGTH 16, PHASE 0.0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+  vivado_aximm_v1_0.slave S_AXI_HP0,
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HP1" *)
+  (* X_INTERFACE_MODE = "slave S_AXI_HP1" *)
+  (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXI_HP1, DATA_WIDTH 64, PROTOCOL AXI3, FREQ_HZ 100000000, ID_WIDTH 6, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, NUM_READ_OUTSTANDING 8, NUM_WRITE_OUTSTANDING 8, MAX_BURST_LENGTH 16, PHASE 0.0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+  vivado_aximm_v1_0.slave S_AXI_HP1,
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M00_AXI" *)
+  (* X_INTERFACE_MODE = "master M00_AXI" *)
+  (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M00_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+  vivado_axi4_lite_v1_0.master M00_AXI,
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M01_AXI" *)
+  (* X_INTERFACE_MODE = "master M01_AXI" *)
+  (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M01_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+  vivado_axi4_lite_v1_0.master M01_AXI,
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI" *)
+  (* X_INTERFACE_MODE = "master M02_AXI" *)
+  (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M02_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+  vivado_axi4_lite_v1_0.master M02_AXI,
   (* X_INTERFACE_IGNORE = "true" *)
   inout wire DDR_cas_n,
   (* X_INTERFACE_IGNORE = "true" *)
@@ -126,8 +146,50 @@ module block_design_sv (
   (* X_INTERFACE_IGNORE = "true" *)
   output wire SDIO_0_buspow,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire [2:0] SDIO_0_busvolt
+  output wire [2:0] SDIO_0_busvolt,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [7:0] S_AXI_HP0_FIFO_CTRL_rcount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [7:0] S_AXI_HP0_FIFO_CTRL_wcount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [2:0] S_AXI_HP0_FIFO_CTRL_racount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [5:0] S_AXI_HP0_FIFO_CTRL_wacount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_AXI_HP0_FIFO_CTRL_rdissuecapen,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_AXI_HP0_FIFO_CTRL_wrissuecapen,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [7:0] S_AXI_HP1_FIFO_CTRL_rcount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [7:0] S_AXI_HP1_FIFO_CTRL_wcount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [2:0] S_AXI_HP1_FIFO_CTRL_racount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [5:0] S_AXI_HP1_FIFO_CTRL_wacount,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_AXI_HP1_FIFO_CTRL_rdissuecapen,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire S_AXI_HP1_FIFO_CTRL_wrissuecapen,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire CLK0,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire [0:0] aresetn,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire cam_clk,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire mic_clk,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire cam_int,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire mic_int
 );
+
+  // interface wire assignments
+  assign S_AXI_HP0.BUSER = 0;
+  assign S_AXI_HP0.RUSER = 0;
+  assign S_AXI_HP1.BUSER = 0;
+  assign S_AXI_HP1.RUSER = 0;
 
   block_design inst (
     .DDR_cas_n(DDR_cas_n),
@@ -166,7 +228,158 @@ module block_design_sv (
     .SDIO_0_cdn(SDIO_0_cdn),
     .SDIO_0_wp(SDIO_0_wp),
     .SDIO_0_buspow(SDIO_0_buspow),
-    .SDIO_0_busvolt(SDIO_0_busvolt)
+    .SDIO_0_busvolt(SDIO_0_busvolt),
+    .S_AXI_HP0_arready(S_AXI_HP0.ARREADY),
+    .S_AXI_HP0_awready(S_AXI_HP0.AWREADY),
+    .S_AXI_HP0_bvalid(S_AXI_HP0.BVALID),
+    .S_AXI_HP0_rlast(S_AXI_HP0.RLAST),
+    .S_AXI_HP0_rvalid(S_AXI_HP0.RVALID),
+    .S_AXI_HP0_wready(S_AXI_HP0.WREADY),
+    .S_AXI_HP0_bresp(S_AXI_HP0.BRESP),
+    .S_AXI_HP0_rresp(S_AXI_HP0.RRESP),
+    .S_AXI_HP0_bid(S_AXI_HP0.BID),
+    .S_AXI_HP0_rid(S_AXI_HP0.RID),
+    .S_AXI_HP0_rdata(S_AXI_HP0.RDATA),
+    .S_AXI_HP0_arvalid(S_AXI_HP0.ARVALID),
+    .S_AXI_HP0_awvalid(S_AXI_HP0.AWVALID),
+    .S_AXI_HP0_bready(S_AXI_HP0.BREADY),
+    .S_AXI_HP0_rready(S_AXI_HP0.RREADY),
+    .S_AXI_HP0_wlast(S_AXI_HP0.WLAST),
+    .S_AXI_HP0_wvalid(S_AXI_HP0.WVALID),
+    .S_AXI_HP0_arburst(S_AXI_HP0.ARBURST),
+    .S_AXI_HP0_arlock(S_AXI_HP0.ARLOCK),
+    .S_AXI_HP0_arsize(S_AXI_HP0.ARSIZE),
+    .S_AXI_HP0_awburst(S_AXI_HP0.AWBURST),
+    .S_AXI_HP0_awlock(S_AXI_HP0.AWLOCK),
+    .S_AXI_HP0_awsize(S_AXI_HP0.AWSIZE),
+    .S_AXI_HP0_arprot(S_AXI_HP0.ARPROT),
+    .S_AXI_HP0_awprot(S_AXI_HP0.AWPROT),
+    .S_AXI_HP0_araddr(S_AXI_HP0.ARADDR),
+    .S_AXI_HP0_awaddr(S_AXI_HP0.AWADDR),
+    .S_AXI_HP0_arcache(S_AXI_HP0.ARCACHE),
+    .S_AXI_HP0_arlen(S_AXI_HP0.ARLEN),
+    .S_AXI_HP0_arqos(S_AXI_HP0.ARQOS),
+    .S_AXI_HP0_awcache(S_AXI_HP0.AWCACHE),
+    .S_AXI_HP0_awlen(S_AXI_HP0.AWLEN),
+    .S_AXI_HP0_awqos(S_AXI_HP0.AWQOS),
+    .S_AXI_HP0_arid(S_AXI_HP0.ARID),
+    .S_AXI_HP0_awid(S_AXI_HP0.AWID),
+    .S_AXI_HP0_wid(S_AXI_HP0.WID),
+    .S_AXI_HP0_wdata(S_AXI_HP0.WDATA),
+    .S_AXI_HP0_wstrb(S_AXI_HP0.WSTRB),
+    .S_AXI_HP1_arready(S_AXI_HP1.ARREADY),
+    .S_AXI_HP1_awready(S_AXI_HP1.AWREADY),
+    .S_AXI_HP1_bvalid(S_AXI_HP1.BVALID),
+    .S_AXI_HP1_rlast(S_AXI_HP1.RLAST),
+    .S_AXI_HP1_rvalid(S_AXI_HP1.RVALID),
+    .S_AXI_HP1_wready(S_AXI_HP1.WREADY),
+    .S_AXI_HP1_bresp(S_AXI_HP1.BRESP),
+    .S_AXI_HP1_rresp(S_AXI_HP1.RRESP),
+    .S_AXI_HP1_bid(S_AXI_HP1.BID),
+    .S_AXI_HP1_rid(S_AXI_HP1.RID),
+    .S_AXI_HP1_rdata(S_AXI_HP1.RDATA),
+    .S_AXI_HP1_arvalid(S_AXI_HP1.ARVALID),
+    .S_AXI_HP1_awvalid(S_AXI_HP1.AWVALID),
+    .S_AXI_HP1_bready(S_AXI_HP1.BREADY),
+    .S_AXI_HP1_rready(S_AXI_HP1.RREADY),
+    .S_AXI_HP1_wlast(S_AXI_HP1.WLAST),
+    .S_AXI_HP1_wvalid(S_AXI_HP1.WVALID),
+    .S_AXI_HP1_arburst(S_AXI_HP1.ARBURST),
+    .S_AXI_HP1_arlock(S_AXI_HP1.ARLOCK),
+    .S_AXI_HP1_arsize(S_AXI_HP1.ARSIZE),
+    .S_AXI_HP1_awburst(S_AXI_HP1.AWBURST),
+    .S_AXI_HP1_awlock(S_AXI_HP1.AWLOCK),
+    .S_AXI_HP1_awsize(S_AXI_HP1.AWSIZE),
+    .S_AXI_HP1_arprot(S_AXI_HP1.ARPROT),
+    .S_AXI_HP1_awprot(S_AXI_HP1.AWPROT),
+    .S_AXI_HP1_araddr(S_AXI_HP1.ARADDR),
+    .S_AXI_HP1_awaddr(S_AXI_HP1.AWADDR),
+    .S_AXI_HP1_arcache(S_AXI_HP1.ARCACHE),
+    .S_AXI_HP1_arlen(S_AXI_HP1.ARLEN),
+    .S_AXI_HP1_arqos(S_AXI_HP1.ARQOS),
+    .S_AXI_HP1_awcache(S_AXI_HP1.AWCACHE),
+    .S_AXI_HP1_awlen(S_AXI_HP1.AWLEN),
+    .S_AXI_HP1_awqos(S_AXI_HP1.AWQOS),
+    .S_AXI_HP1_arid(S_AXI_HP1.ARID),
+    .S_AXI_HP1_awid(S_AXI_HP1.AWID),
+    .S_AXI_HP1_wid(S_AXI_HP1.WID),
+    .S_AXI_HP1_wdata(S_AXI_HP1.WDATA),
+    .S_AXI_HP1_wstrb(S_AXI_HP1.WSTRB),
+    .S_AXI_HP0_FIFO_CTRL_rcount(S_AXI_HP0_FIFO_CTRL_rcount),
+    .S_AXI_HP0_FIFO_CTRL_wcount(S_AXI_HP0_FIFO_CTRL_wcount),
+    .S_AXI_HP0_FIFO_CTRL_racount(S_AXI_HP0_FIFO_CTRL_racount),
+    .S_AXI_HP0_FIFO_CTRL_wacount(S_AXI_HP0_FIFO_CTRL_wacount),
+    .S_AXI_HP0_FIFO_CTRL_rdissuecapen(S_AXI_HP0_FIFO_CTRL_rdissuecapen),
+    .S_AXI_HP0_FIFO_CTRL_wrissuecapen(S_AXI_HP0_FIFO_CTRL_wrissuecapen),
+    .S_AXI_HP1_FIFO_CTRL_rcount(S_AXI_HP1_FIFO_CTRL_rcount),
+    .S_AXI_HP1_FIFO_CTRL_wcount(S_AXI_HP1_FIFO_CTRL_wcount),
+    .S_AXI_HP1_FIFO_CTRL_racount(S_AXI_HP1_FIFO_CTRL_racount),
+    .S_AXI_HP1_FIFO_CTRL_wacount(S_AXI_HP1_FIFO_CTRL_wacount),
+    .S_AXI_HP1_FIFO_CTRL_rdissuecapen(S_AXI_HP1_FIFO_CTRL_rdissuecapen),
+    .S_AXI_HP1_FIFO_CTRL_wrissuecapen(S_AXI_HP1_FIFO_CTRL_wrissuecapen),
+    .M00_AXI_awaddr(M00_AXI.AWADDR),
+    .M00_AXI_awprot(M00_AXI.AWPROT),
+    .M00_AXI_awvalid(M00_AXI.AWVALID),
+    .M00_AXI_awready(M00_AXI.AWREADY),
+    .M00_AXI_wdata(M00_AXI.WDATA),
+    .M00_AXI_wstrb(M00_AXI.WSTRB),
+    .M00_AXI_wvalid(M00_AXI.WVALID),
+    .M00_AXI_wready(M00_AXI.WREADY),
+    .M00_AXI_bresp(M00_AXI.BRESP),
+    .M00_AXI_bvalid(M00_AXI.BVALID),
+    .M00_AXI_bready(M00_AXI.BREADY),
+    .M00_AXI_araddr(M00_AXI.ARADDR),
+    .M00_AXI_arprot(M00_AXI.ARPROT),
+    .M00_AXI_arvalid(M00_AXI.ARVALID),
+    .M00_AXI_arready(M00_AXI.ARREADY),
+    .M00_AXI_rdata(M00_AXI.RDATA),
+    .M00_AXI_rresp(M00_AXI.RRESP),
+    .M00_AXI_rvalid(M00_AXI.RVALID),
+    .M00_AXI_rready(M00_AXI.RREADY),
+    .M01_AXI_awaddr(M01_AXI.AWADDR),
+    .M01_AXI_awprot(M01_AXI.AWPROT),
+    .M01_AXI_awvalid(M01_AXI.AWVALID),
+    .M01_AXI_awready(M01_AXI.AWREADY),
+    .M01_AXI_wdata(M01_AXI.WDATA),
+    .M01_AXI_wstrb(M01_AXI.WSTRB),
+    .M01_AXI_wvalid(M01_AXI.WVALID),
+    .M01_AXI_wready(M01_AXI.WREADY),
+    .M01_AXI_bresp(M01_AXI.BRESP),
+    .M01_AXI_bvalid(M01_AXI.BVALID),
+    .M01_AXI_bready(M01_AXI.BREADY),
+    .M01_AXI_araddr(M01_AXI.ARADDR),
+    .M01_AXI_arprot(M01_AXI.ARPROT),
+    .M01_AXI_arvalid(M01_AXI.ARVALID),
+    .M01_AXI_arready(M01_AXI.ARREADY),
+    .M01_AXI_rdata(M01_AXI.RDATA),
+    .M01_AXI_rresp(M01_AXI.RRESP),
+    .M01_AXI_rvalid(M01_AXI.RVALID),
+    .M01_AXI_rready(M01_AXI.RREADY),
+    .M02_AXI_awaddr(M02_AXI.AWADDR),
+    .M02_AXI_awprot(M02_AXI.AWPROT),
+    .M02_AXI_awvalid(M02_AXI.AWVALID),
+    .M02_AXI_awready(M02_AXI.AWREADY),
+    .M02_AXI_wdata(M02_AXI.WDATA),
+    .M02_AXI_wstrb(M02_AXI.WSTRB),
+    .M02_AXI_wvalid(M02_AXI.WVALID),
+    .M02_AXI_wready(M02_AXI.WREADY),
+    .M02_AXI_bresp(M02_AXI.BRESP),
+    .M02_AXI_bvalid(M02_AXI.BVALID),
+    .M02_AXI_bready(M02_AXI.BREADY),
+    .M02_AXI_araddr(M02_AXI.ARADDR),
+    .M02_AXI_arprot(M02_AXI.ARPROT),
+    .M02_AXI_arvalid(M02_AXI.ARVALID),
+    .M02_AXI_arready(M02_AXI.ARREADY),
+    .M02_AXI_rdata(M02_AXI.RDATA),
+    .M02_AXI_rresp(M02_AXI.RRESP),
+    .M02_AXI_rvalid(M02_AXI.RVALID),
+    .M02_AXI_rready(M02_AXI.RREADY),
+    .CLK0(CLK0),
+    .aresetn(aresetn),
+    .cam_clk(cam_clk),
+    .mic_clk(mic_clk),
+    .cam_int(cam_int),
+    .mic_int(mic_int)
   );
 
 endmodule
