@@ -1,0 +1,3 @@
+Settings for vivado project is inherited from minized board definition, but I later
+remove it, because it complicated restoration of project (repository contain minized board definition must be installed).
+I store all zynq settings used in minized to separate tcl file (in script directory).
