@@ -164,3 +164,11 @@ set_input_delay -clock [get_clocks audio_clk] 200 [get_ports AUDIO_DO]
 
 set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets block_1/inst/processing_system7_0/inst/FCLK_CLK1]
 set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets {pclk_IBUF}]
+
+set_clock_groups -group [get_clocks {pclk}] -group [get_clocks clk_fpga_1] -logically_exclusive
+set_max_delay -datapath_only 10.000 -from [get_clocks clk_fpga_0] -to [get_clocks clk_fpga_1]
+set_max_delay -datapath_only 10.000 -from [get_clocks clk_fpga_1] -to [get_clocks clk_fpga_0]
+set_max_delay -datapath_only 10.000 -from [get_clocks clk_fpga_0] -to [get_clocks clk_fpga_2]
+set_max_delay -datapath_only 10.000 -from [get_clocks clk_fpga_2] -to [get_clocks clk_fpga_0]
+set_max_delay -datapath_only 10.000 -from [get_clocks clk_fpga_0] -to [get_clocks pclk]
+set_max_delay -datapath_only 10.000 -from [get_clocks pclk] -to [get_clocks clk_fpga_0]
